@@ -1,8 +1,9 @@
 <anvil-form layout="Minimal_Theme_1.Layouts.BaseLayout">
   <anvil-block slot="actions"></anvil-block>
   <anvil-block slot="content">
-    <anvil-component type="Label" name="label_2" prop:spacing='{"padding":["0",null,"0",null],"margin":["0",null,"0",null]}'></anvil-component>
-    <anvil-component type="RichText" name="rich_text_1"></anvil-component>
+    <anvil-component type="Timer" name="timer_1" prop:interval="1000"></anvil-component>
+    <anvil-component type="Label" name="label_2" prop:spacing='{"padding":["0",null,"0",null],"margin":["0",null,"0",null]}' prop:font_size="36"></anvil-component>
+    <anvil-component type="RichText" name="rich_text_1" prop:font_size="36"></anvil-component>
   </anvil-block>
   <anvil-block slot="title">
     <anvil-component type="Label" name="label_1" prop:role="h1" prop:text="This is a website."></anvil-component>
