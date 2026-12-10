@@ -12,3 +12,19 @@ class signup(signupTemplate):
     super().__init__(**properties)
 
     # Any code you write here will run before the form opens.
+
+  @handle("alreadyhaveaccount", "click")
+  def alreadyhaveaccount_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    open_form('login')
+
+  @handle("signup", "click")
+  def signup_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    self.username = self.username.text
+    self.email = self.email.text
+    self.password = self.password.text
+
+
+
+
