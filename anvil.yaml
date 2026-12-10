@@ -30,8 +30,9 @@ db_schema:
     indexes: []
     server: full
     title: Users
-name: Minimal Theme 1
-package_name: Minimal_Theme_1
+metadata: {logo_img: 'asset:images (16).jpeg', title: nothing here}
+name: my awesome app
+package_name: my_awesome_app
 runtime_options:
   client_version: '3'
   server_spec: {base: python314}
