@@ -1,9 +1,11 @@
+import tim
 import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
-import badwords
+from profy import ProfanityFilter
+import re
 
 
 
@@ -19,8 +21,22 @@ import badwords
 #   print("Hello, " + name + "!")
 #   return 42
 #
-p = BadWords()
-p.init(languages=["en"])
+shield = ProfanityFilter(
+    languages=["english"],
+    driver="pattern"
+)
 @anvil.server.callable
 def create_account(email,username,password):
-  pass
+  if shield.check(username).is_offensive:
+    return 'Your username has been deemed offensive. Please try another one.'
+  else:
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        return ("That is NOT a email...")
+        return
+    if not re.fullmatch(r"[a-zA-Z0-9_]{1,16}", username):
+        alert("Username must be no more then 16 characters (letters, numbers, underscores).")
+        return
+    if len(password) < 8:
+        alert("Your password is weak. Get a better one!")
+        return
+  
