@@ -22,6 +22,57 @@ words = [
   "dog",
   "found",
   "rabbit",
+  "spark",
+  "cow",
+  "chicken",
+  "sheep",
+  "aquamarine",
+  "diamond",
+  "hand",
+  "star",
+  "platinum",
+  "purple",
+  "yellow",
+  "green",
+  "cards",
+  "frog",
+  "killer",
+  "queen",
+  "gaurd",
+  "king",
+  "knight",
+  "shark",
+  "bishop",
+  "rook",
+  "pawn",
+  "castle",
+  "promotion",
+  "absolute",
+  "force",
+  "mwehehehehehe",
+  "expansion",
+  "grape",
+  "noble",
+  "evil",
+  "great",
+  "deliberate",
+  "beta",
+  "festering",
+  "sacrifice",
+  "says",
+  "heaven",
+  "the",
+  "ran",
+  "strike",
+  "you're"
+  "fat",
+  "blast",
+  "spirit",
+  "jolly",
+  "present",
+  "candy",
+  "tree",
+  "decorations",
 ]
 
 
@@ -37,6 +88,7 @@ class Form1(Form1Template):
     document.addEventListener("keydown", self.on_keydown)
     self.typetimer.interval = 10
     self.lastwordnumber = 0
+    self.timerstarted = False
 
   def on_keydown(self, event):
     self.youtube_video_1.visible = False
@@ -44,6 +96,11 @@ class Form1(Form1Template):
       self.usertext += event.key
     elif event.key == "Backspace":
       self.usertext = self.usertext[0 : len(self.usertext) - 1]
+    else:
+      return
+    if not self.timerstarted:
+      self.start_time = time.time()
+      self.timerstarted = True
     """This method is called when the text in this text box is edited"""
     self.currenttext = ""
     for number in range(len(self.usertext)):
@@ -60,7 +117,7 @@ class Form1(Form1Template):
       self.rich_text_1.content = "GOOD JOB!!!!"
       self.timer_1.interval = 1
       
-      self.WPM.text = (len(self.text)/5) * ((self.start_time-time.Time()))
+      self.WPM.text = 'Your WPM: ' + str(round((len(self.text)/5) * (60/(time.time() - self.start_time)),2))
       return
     self.rich_text_1.content = self.currenttext
 
@@ -87,7 +144,8 @@ class Form1(Form1Template):
     self.text = self.text[0 : len(self.text) - 1]
     self.label_2.text = self.text
     self.lastwordnumber = 0
-    self.start_time = time.time()
+    self.timerstarted = False
+    
     
     
 
