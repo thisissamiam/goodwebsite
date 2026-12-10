@@ -1,4 +1,4 @@
-import tim
+import time
 import anvil.users
 import anvil.tables as tables
 import anvil.tables.query as q
@@ -31,12 +31,18 @@ def create_account(email,username,password):
     return 'Your username has been deemed offensive. Please try another one.'
   else:
     if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
-        return ("That is NOT a email...")
-        return
+        return 'That is NOT a email...'
     if not re.fullmatch(r"[a-zA-Z0-9_]{1,16}", username):
-        alert("Username must be no more then 16 characters (letters, numbers, underscores).")
-        return
+        return 'Username must be no more then 16 characters (letters, numbers, underscores)'
     if len(password) < 8:
-        alert("Your password is weak. Get a better one!")
-        return
+        return 'Your password is weak. Get a better one!'
+    if app_tables.users.get(username=username):
+      return 'That username already exists!'
+  try:
+    user = anvil.users.signup_with_email(email, password)
+  except anvil.users.PasswordNotAcceptable:
+    return 'That password has been leaked before! You can\'t use that!'
+  except anvil.users.UserExists:
+      return "That email was already used before..."
+  user["username"] = username
   

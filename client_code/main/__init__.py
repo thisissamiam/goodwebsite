@@ -1,4 +1,4 @@
-from ._anvil_designer import Form1Template
+from ._anvil_designer import mainTemplate
 from anvil import *
 import anvil.server
 import anvil.tables as tables
@@ -76,7 +76,7 @@ words = [
 ]
 
 
-class Form1(Form1Template):
+class main(mainTemplate):
   def __init__(self, **properties):
     self.start_time = time.time()
     super().__init__(**properties)
@@ -89,6 +89,8 @@ class Form1(Form1Template):
     self.typetimer.interval = 10
     self.lastwordnumber = 0
     self.timerstarted = False
+
+    self.user.text = (anvil.users.get_user() or {}).get('username') # or {} make it so if no user logged in it will try to get username out of a empty list, which will be none. aka prevents from crashing
 
   def on_keydown(self, event):
     self.youtube_video_1.visible = False
