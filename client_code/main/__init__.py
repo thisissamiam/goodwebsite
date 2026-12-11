@@ -147,6 +147,20 @@ class main(mainTemplate):
     self.label_2.text = self.text
     self.lastwordnumber = 0
     self.timerstarted = False
+
+  @handle("user", "click")
+  def user_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    open_form('profile')
+
+  @handle("search", "pressed_enter")
+  def search_pressed_enter(self, **event_args):
+    """This method is called when the user presses Enter in this text box"""
+    if app_tables.users.get(self.search.text):
+      open_form('profile', username=self.search.text)
+    else:
+      alert("That user does not exist.")
+
     
     
     

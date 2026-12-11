@@ -32,7 +32,11 @@ class login(loginTemplate):
     if len(password) < 8:
         alert("That password is so short that an accoun't couldn't have it.")
         return
-    anvil.users.login_with_email(email,password)
+    try:
+      anvil.users.login_with_email(email,password)
+    except anvil.users.AuthenticationFailed:
+      alert('Incorrect login details.')
+      return
     open_form('main')
 
 
