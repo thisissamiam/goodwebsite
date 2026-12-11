@@ -156,10 +156,7 @@ class main(mainTemplate):
   @handle("search", "pressed_enter")
   def search_pressed_enter(self, **event_args):
     """This method is called when the user presses Enter in this text box"""
-    if app_tables.users.get(self.search.text):
-      open_form('profile', username=self.search.text)
-    else:
-      alert("That user does not exist.")
+    anvil.server.call.
 
     
     

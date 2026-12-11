@@ -45,4 +45,12 @@ def create_account(email,username,password):
   except anvil.users.UserExists:
       return "That email was already used before..."
   user["username"] = username
-  
+
+
+@anvil.server.callable
+def getprofile(username):
+  if app_tables.users.get(username):
+    profile = username
+    return profile
+  else:
+    return 'That user does not exist.'
