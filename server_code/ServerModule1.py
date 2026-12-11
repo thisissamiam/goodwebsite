@@ -4,7 +4,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
-
+from profy import ProfanityFilter
 import re
 
 
@@ -49,7 +49,7 @@ def create_account(email,username,password):
 
 @anvil.server.callable
 def getprofile(username):
-  if app_tables.users.get(username):
+  if app_tables.users.get(username=username):
     profile = username
     return profile
   else:

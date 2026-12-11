@@ -64,7 +64,7 @@ words = [
   "the",
   "ran",
   "strike",
-  "you're"
+  "you're",
   "fat",
   "blast",
   "spirit",
@@ -156,7 +156,9 @@ class main(mainTemplate):
   @handle("search", "pressed_enter")
   def search_pressed_enter(self, **event_args):
     """This method is called when the user presses Enter in this text box"""
-    anvil.server.call('getprofile', self.search.text)
+    profile = anvil.server.call('getprofile', self.search.text)
+    open_form('profile', profile)
+
 
     
     
