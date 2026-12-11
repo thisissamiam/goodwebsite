@@ -14,6 +14,8 @@ class signup(signupTemplate):
     super().__init__(**properties)
 
     # Any code you write here will run before the form opens.
+    if anvil.users.get_user():
+      open_form('main')
 
   @handle("alreadyhaveaccount", "click")
   def alreadyhaveaccount_click(self, **event_args):
