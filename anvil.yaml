@@ -38,7 +38,7 @@ db_schema:
     indexes: []
     server: full
     title: Users
-metadata: {logo_img: 'asset:images (16).jpeg', title: nothing here}
+metadata: {logo_img: 'asset:images (16).jpeg', title: strange game...}
 name: my awesome app
 package_name: my_awesome_app
 runtime_options:
