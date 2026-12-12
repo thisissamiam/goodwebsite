@@ -49,8 +49,16 @@ def create_account(email,username,password):
 
 @anvil.server.callable
 def getprofile(username):
-  if app_tables.users.get(username=username):
-    profile = username
+  user = app_tables.users.get(username=username)
+  if user:
+    profile = []
+    profile.append(username)
+    profile.append(user['bio'] or 'This user does not have a bio. Sad.')
     return profile
   else:
     return 'That user does not exist.'
+
+@anvil.server.callable(require_user=True)
+def updateuser(bio=None):
+  user = anvil.users.get_user()
+  user['bio'] = bio

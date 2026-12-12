@@ -35,6 +35,10 @@ db_schema:
       client_hidden: false
       name: username
       type: string
+    - admin_ui: {order: 8, width: 200}
+      client_hidden: true
+      name: bio
+      type: string
     indexes: []
     server: full
     title: Users
