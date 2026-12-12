@@ -60,5 +60,7 @@ def getprofile(username):
 
 @anvil.server.callable(require_user=True)
 def updateuser(bio=None):
+  if shield.check(bio).is_offensive:
+    return('Please change your bio. This has been flagged by our systems as offensive.')
   user = anvil.users.get_user()
   user['bio'] = bio

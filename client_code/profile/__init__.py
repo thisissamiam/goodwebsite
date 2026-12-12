@@ -29,6 +29,8 @@ class profile(profileTemplate):
   @handle("done", "click")
   def done_click(self, **event_args):
     """This method is called when the button is clicked"""
-    anvil.server.call('updateuser', self.editbio.text)
+    result = anvil.server.call('updateuser', self.editbio.text)
+    if result:
+      alert(result)
         
     
