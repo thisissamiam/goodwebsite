@@ -94,12 +94,10 @@ class main(mainTemplate):
 
   def on_keydown(self, event):
     self.youtube_video_1.visible = False
-    if len(event.key) == 1:
-      self.usertext += event.key
-    elif event.key == "Backspace":
+    if event.key == "Backspace":
       self.usertext = self.usertext[0 : len(self.usertext) - 1]
-    else:
-      return
+    elif len(event.key) == 1:
+      self.usertext += event.key
     if not self.timerstarted:
       self.start_time = time.time()
       self.timerstarted = True
@@ -109,11 +107,11 @@ class main(mainTemplate):
       if number < len(self.text):
         if self.usertext[number] == self.text[number]:
           self.currenttext += (
-            '<span style="color: green">' + self.text[number] + "</span>"
+            '<span style="color: green">' + self.usertext[number] + "</span>"
           )
         else:
           self.currenttext += (
-            '<span style="color: red">' + self.text[number] + "</span>"
+            '<span style="color: red">' + self.usertext[number] + "</span>"
           )
     if self.usertext == self.text:
       self.rich_text_1.content = "GOOD JOB!!!!"
